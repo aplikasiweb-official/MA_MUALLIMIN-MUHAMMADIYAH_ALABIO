@@ -86,6 +86,9 @@
                 <button data-page="siswa" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
                     <i data-lucide="graduation-cap" class="w-4 h-4"></i> Data Siswa
                 </button>
+                <button data-page="alumni" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <i data-lucide="user-check" class="w-4 h-4"></i> Data Alumni
+                </button>
                 <button data-page="prestasi" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
                     <i data-lucide="trophy" class="w-4 h-4"></i> Data Prestasi
                 </button>
@@ -157,6 +160,9 @@
                     <button data-page="siswa" class="nav-btn-mobile w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800">
                         <i data-lucide="graduation-cap" class="w-4 h-4"></i> Data Siswa
                     </button>
+                    <button data-page="alumni" class="nav-btn-mobile w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800">
+                        <i data-lucide="user-check" class="w-4 h-4"></i> Data Alumni
+                    </button>
                     <button data-page="prestasi" class="nav-btn-mobile w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800">
                         <i data-lucide="trophy" class="w-4 h-4"></i> Data Prestasi
                     </button>
@@ -212,7 +218,7 @@
                             </div>
                             <div class="text-center md:text-left flex-1">
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-semibold mb-3 border border-amber-400/30">
-                                    <i data-lucide="award" class="w-3.5 h-3.5"></i> Terakreditasi A • Est. 1960
+                                    <i data-lucide="award" class="w-3.5 h-3.5"></i> <span id="hero-badge">Terakreditasi A • Est. 1960</span>
                                 </span>
                                 <h2 id="hero-school-name" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
                                     Madrasah Aliyah Muallimin Muhammadiyah Alabio
@@ -455,6 +461,50 @@
                     </div>
                 </section>
 
+                <!-- ==================== PAGE: DATA ALUMNI ==================== -->
+                <section id="page-alumni" class="page-section hidden fade-in space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-2xl font-extrabold text-slate-900">Data Alumni</h2>
+                            <p class="text-sm text-slate-500">Jejak lulusan MA Muallimin Muhammadiyah Alabio dari berbagai angkatan.</p>
+                        </div>
+                        <button onclick="openCrudModal('alumni')" class="admin-only items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Tambah Alumni
+                        </button>
+                    </div>
+
+                    <!-- Alumni Stats -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                            <div class="text-xs text-slate-500 font-medium">Total Alumni Terdata</div>
+                            <div id="alumni-stat-total" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border border-indigo-200 shadow-sm">
+                            <div class="text-xs text-indigo-600 font-semibold">Melanjutkan Kuliah</div>
+                            <div id="alumni-stat-kuliah" class="text-2xl font-extrabold text-indigo-700 mt-1">0</div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border border-emerald-200 shadow-sm col-span-2 sm:col-span-1">
+                            <div class="text-xs text-emerald-600 font-semibold">Bekerja / Wirausaha</div>
+                            <div id="alumni-stat-kerja" class="text-2xl font-extrabold text-emerald-700 mt-1">0</div>
+                        </div>
+                    </div>
+
+                    <!-- Search & Filter Angkatan -->
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3">
+                        <div class="relative flex-1">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input id="search-alumni" type="text" placeholder="Cari nama alumni, instansi, atau jurusan..."
+                                   class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <select id="filter-alumni-angkatan" class="px-4 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="all">Semua Angkatan</option>
+                        </select>
+                    </div>
+
+                    <!-- Alumni Grid -->
+                    <div id="alumni-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+                </section>
+
                 <!-- ==================== PAGE: DATA PRESTASI ==================== -->
                 <section id="page-prestasi" class="page-section hidden fade-in space-y-6">
                     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -591,9 +641,9 @@
             <i data-lucide="graduation-cap" class="w-5 h-5"></i>
             <span class="text-[10px] font-medium">Siswa</span>
         </button>
-        <button data-page="prestasi" class="bottom-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 text-slate-500">
-            <i data-lucide="trophy" class="w-5 h-5"></i>
-            <span class="text-[10px] font-medium">Prestasi</span>
+        <button data-page="alumni" class="bottom-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 text-slate-500">
+            <i data-lucide="user-check" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">Alumni</span>
         </button>
         <button data-page="ppdb" class="bottom-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 text-slate-500">
             <i data-lucide="clipboard-list" class="w-5 h-5"></i>
@@ -681,6 +731,10 @@
                     <input id="edit-school-tagline" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
                 </div>
                 <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Label Badge Beranda (cth: Terakreditasi A • Est. 1960)</label>
+                    <input id="edit-school-badge" type="text" required placeholder="Terakreditasi A • Est. 1960" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                </div>
+                <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat</label>
                     <input id="edit-school-alamat" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
                 </div>
@@ -742,7 +796,7 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL: CRUD DINAMIS (GURU/SISWA/PRESTASI/GALERI) ==================== -->
+    <!-- ==================== MODAL: CRUD DINAMIS (GURU/SISWA/ALUMNI/PRESTASI/GALERI) ==================== -->
     <div id="modal-crud" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
         <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeModal('modal-crud')"></div>
         <div class="relative bg-white rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 shadow-2xl fade-in">
@@ -826,6 +880,7 @@
             school: 'mam_alabio_v6_school',
             guru: 'mam_alabio_v6_guru',
             siswa: 'mam_alabio_v6_siswa',
+            alumni: 'mam_alabio_v6_alumni',
             prestasi: 'mam_alabio_v6_prestasi',
             ppdb: 'mam_alabio_v6_ppdb',
             galeri: 'mam_alabio_v6_galeri',
@@ -836,6 +891,7 @@
         const DEFAULT_SCHOOL = {
             name: 'Madrasah Aliyah Muallimin Muhammadiyah Alabio',
             tagline: 'Berilmu, Berakhlak Mulia, dan Berdaya Saing Global',
+            badge: 'Terakreditasi A • Est. 1960',
             akreditasi: 'A',
             alamat: 'Alabio, Kab. Hulu Sungai Utara, Kalimantan Selatan',
             logo: 'logo-ma-muallimin.png',
@@ -871,6 +927,13 @@
             { id: 's4', nis: '2025004', nama: 'Salsa Bila Putri', jk: 'P', kelas: 'XI', jurusan: 'B', status: 'Aktif' },
             { id: 's5', nis: '2025005', nama: 'Rizky Pratama', jk: 'L', kelas: 'X', jurusan: 'C', status: 'Aktif' },
             { id: 's6', nis: '2025006', nama: 'Nadia Safitri', jk: 'P', kelas: 'X', jurusan: 'C', status: 'Aktif' }
+        ];
+
+        const DEFAULT_ALUMNI = [
+            { id: 'a1', nama: 'Muhammad Fadillah', angkatan: '2024', status: 'Kuliah', instansi: 'Universitas Lambung Mangkurat (Pendidikan Dokter)' },
+            { id: 'a2', nama: 'Siti Aisyah', angkatan: '2023', status: 'Kuliah', instansi: 'UIN Antasari Banjarmasin (Pendidikan Bahasa Arab)' },
+            { id: 'a3', nama: 'Ahmad Baihaqi', angkatan: '2022', status: 'Bekerja', instansi: 'Guru PAI & Pembina Tahfidz di Hulu Sungai Utara' },
+            { id: 'a4', nama: 'Rahmawati Putri', angkatan: '2021', status: 'Wirausaha', instansi: 'Pemilik Usaha Kuliner & Butik Muslimah Alabio' }
         ];
 
         const DEFAULT_PRESTASI = [
@@ -934,6 +997,7 @@
                     [KEYS.school, (v) => stateSchool = v],
                     [KEYS.guru, (v) => stateGuru = v],
                     [KEYS.siswa, (v) => stateSiswa = v],
+                    [KEYS.alumni, (v) => stateAlumni = v],
                     [KEYS.prestasi, (v) => statePrestasi = v],
                     [KEYS.ppdb, (v) => statePpdb = v],
                     [KEYS.galeri, (v) => stateGaleri = v]
@@ -964,6 +1028,7 @@
         let stateSchool = loadStorage(KEYS.school, DEFAULT_SCHOOL);
         let stateGuru = loadStorage(KEYS.guru, DEFAULT_GURU);
         let stateSiswa = loadStorage(KEYS.siswa, DEFAULT_SISWA);
+        let stateAlumni = loadStorage(KEYS.alumni, DEFAULT_ALUMNI);
         let statePrestasi = loadStorage(KEYS.prestasi, DEFAULT_PRESTASI);
         let statePpdb = loadStorage(KEYS.ppdb, DEFAULT_PPDB);
         let stateGaleri = loadStorage(KEYS.galeri, DEFAULT_GALERI);
@@ -1090,6 +1155,7 @@
             renderSchoolInfo();
             renderGuru();
             renderSiswa();
+            renderAlumni();
             renderPrestasi();
             renderPpdb();
             renderGaleri();
@@ -1110,6 +1176,7 @@
             document.getElementById('mobile-school-name').textContent = stateSchool.name;
             document.getElementById('hero-school-name').textContent = stateSchool.name;
             document.getElementById('hero-tagline').textContent = stateSchool.tagline;
+            document.getElementById('hero-badge').textContent = stateSchool.badge || `Terakreditasi ${stateSchool.akreditasi} • Est. 1960`;
             document.getElementById('stat-akreditasi').textContent = stateSchool.akreditasi;
 
             document.getElementById('profil-school-name').textContent = stateSchool.name;
@@ -1211,6 +1278,54 @@
                         <button onclick="askDelete('siswa', '${s.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">Hapus</button>
                     </td>
                 </tr>`).join('') : `<tr><td colspan="7" class="px-5 py-10 text-center text-sm text-slate-500">Tidak ada data siswa yang cocok.</td></tr>`;
+        }
+
+        function renderAlumni() {
+            document.getElementById('alumni-stat-total').textContent = stateAlumni.length;
+            document.getElementById('alumni-stat-kuliah').textContent = stateAlumni.filter(a => a.status === 'Kuliah').length;
+            document.getElementById('alumni-stat-kerja').textContent = stateAlumni.filter(a => a.status === 'Bekerja' || a.status === 'Wirausaha').length;
+
+            const search = document.getElementById('search-alumni').value.toLowerCase();
+            const filterAngkatan = document.getElementById('filter-alumni-angkatan');
+            const currentVal = filterAngkatan.value;
+
+            const angkatans = [...new Set(stateAlumni.map(a => a.angkatan))].sort((a, b) => b - a);
+            filterAngkatan.innerHTML = `<option value="all">Semua Angkatan</option>` +
+                angkatans.map(y => `<option value="${y}" ${y === currentVal ? 'selected' : ''}>Angkatan ${y}</option>`).join('');
+
+            const filtered = stateAlumni.filter(a =>
+                (currentVal === 'all' || a.angkatan === currentVal) &&
+                (a.nama.toLowerCase().includes(search) || (a.instansi || '').toLowerCase().includes(search) || (a.status || '').toLowerCase().includes(search))
+            );
+
+            const statusBadge = (st) => {
+                if (st === 'Kuliah') return 'bg-indigo-50 text-indigo-700 border-indigo-200';
+                if (st === 'Bekerja') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+                if (st === 'Wirausaha') return 'bg-amber-50 text-amber-700 border-amber-200';
+                return 'bg-slate-100 text-slate-700 border-slate-200';
+            };
+
+            document.getElementById('alumni-grid').innerHTML = filtered.length ? filtered.map(a => {
+                const initials = a.nama.split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+                return `
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between gap-4 hover:shadow-md transition">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-bold flex items-center justify-center shrink-0 shadow-sm">${initials}</div>
+                        <div class="min-w-0 flex-1">
+                            <h4 class="font-bold text-slate-900 text-sm leading-snug">${a.nama}</h4>
+                            <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                                <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-bold">Angkatan ${a.angkatan}</span>
+                                <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold ${statusBadge(a.status)}">${a.status}</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-2 leading-relaxed">${a.instansi || '-'}</p>
+                        </div>
+                    </div>
+                    <div class="admin-only justify-end gap-2 pt-3 border-t border-slate-100">
+                        <button onclick="openCrudModal('alumni', '${a.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Edit</button>
+                        <button onclick="askDelete('alumni', '${a.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">Hapus</button>
+                    </div>
+                </div>`;
+            }).join('') : `<div class="col-span-full text-center py-10 bg-white rounded-2xl border border-slate-200 text-sm text-slate-500">Tidak ada data alumni yang ditemukan.</div>`;
         }
 
         function setPrestasiKategori(kat) {
@@ -1363,6 +1478,7 @@
             document.getElementById('edit-school-name').value = stateSchool.name;
             document.getElementById('edit-school-akreditasi').value = stateSchool.akreditasi;
             document.getElementById('edit-school-tagline').value = stateSchool.tagline;
+            document.getElementById('edit-school-badge').value = stateSchool.badge || `Terakreditasi ${stateSchool.akreditasi} • Est. 1960`;
             document.getElementById('edit-school-alamat').value = stateSchool.alamat;
             document.getElementById('edit-school-sejarah').value = stateSchool.sejarah;
             document.getElementById('edit-school-visi').value = stateSchool.visi;
@@ -1420,6 +1536,7 @@
             stateSchool.name = document.getElementById('edit-school-name').value.trim();
             stateSchool.akreditasi = document.getElementById('edit-school-akreditasi').value.trim();
             stateSchool.tagline = document.getElementById('edit-school-tagline').value.trim();
+            stateSchool.badge = document.getElementById('edit-school-badge').value.trim();
             stateSchool.alamat = document.getElementById('edit-school-alamat').value.trim();
             stateSchool.sejarah = document.getElementById('edit-school-sejarah').value.trim();
             stateSchool.visi = document.getElementById('edit-school-visi').value.trim();
@@ -1512,6 +1629,16 @@
                         <input name="jurusan" value="${item.jurusan || ''}" required placeholder="Kelas (A/B/C/D)" class="px-3 py-2 rounded-xl border border-slate-200 text-sm">
                     </div>
                     <input name="status" value="${item.status || 'Aktif'}" required placeholder="Status (Aktif/Alumni)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">`;
+            } else if (type === 'alumni') {
+                item = id ? stateAlumni.find(x => x.id === id) : { angkatan: '2025', status: 'Kuliah' };
+                title.textContent = id ? 'Edit Data Alumni' : 'Tambah Data Alumni';
+                fields.innerHTML = `
+                    <input name="nama" value="${item.nama || ''}" required placeholder="Nama Lengkap Alumni" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                    <div class="grid grid-cols-2 gap-2">
+                        <input name="angkatan" value="${item.angkatan || ''}" required placeholder="Tahun Lulus (cth: 2024)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                        <input name="status" value="${item.status || ''}" required placeholder="Status (cth: Kuliah, Bekerja, dll)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <textarea name="instansi" rows="2" required placeholder="Kampus / Tempat Kerja / Usaha & Jurusan" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">${item.instansi || ''}</textarea>`;
             } else if (type === 'prestasi') {
                 item = id ? statePrestasi.find(x => x.id === id) : { kategori: 'Akademik', tingkat: 'Kabupaten', tahun: '2026' };
                 title.textContent = id ? 'Edit Data Prestasi' : 'Tambah Data Prestasi';
@@ -1558,6 +1685,7 @@
             const map = {
                 guru: { list: stateGuru, key: KEYS.guru, render: renderGuru },
                 siswa: { list: stateSiswa, key: KEYS.siswa, render: renderSiswa },
+                alumni: { list: stateAlumni, key: KEYS.alumni, render: renderAlumni },
                 prestasi: { list: statePrestasi, key: KEYS.prestasi, render: renderPrestasi },
                 galeri: { list: stateGaleri, key: KEYS.galeri, render: renderGaleri }
             }[type];
@@ -1586,6 +1714,7 @@
             const { type, id } = pendingDelete;
             if (type === 'guru') { stateGuru = stateGuru.filter(x => x.id !== id); saveStorage(KEYS.guru, stateGuru); renderGuru(); }
             if (type === 'siswa') { stateSiswa = stateSiswa.filter(x => x.id !== id); saveStorage(KEYS.siswa, stateSiswa); renderSiswa(); }
+            if (type === 'alumni') { stateAlumni = stateAlumni.filter(x => x.id !== id); saveStorage(KEYS.alumni, stateAlumni); renderAlumni(); }
             if (type === 'prestasi') { statePrestasi = statePrestasi.filter(x => x.id !== id); saveStorage(KEYS.prestasi, statePrestasi); renderPrestasi(); }
             if (type === 'galeri') { stateGaleri = stateGaleri.filter(x => x.id !== id); saveStorage(KEYS.galeri, stateGaleri); renderGaleri(); }
             pendingDelete = null;
@@ -1598,6 +1727,8 @@
         document.getElementById('filter-mapel').addEventListener('change', renderGuru);
         document.getElementById('search-siswa').addEventListener('input', renderSiswa);
         document.getElementById('filter-kelas').addEventListener('change', renderSiswa);
+        document.getElementById('search-alumni').addEventListener('input', renderAlumni);
+        document.getElementById('filter-alumni-angkatan').addEventListener('change', renderAlumni);
         document.getElementById('filter-prestasi-tahun').addEventListener('change', renderPrestasi);
 
         // Ekspos fungsi ke window agar atribut onclick="" di HTML tetap berjalan di dalam type="module"
