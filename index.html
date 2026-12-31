@@ -785,21 +785,25 @@
                         <i data-lucide="share-2" class="w-3.5 h-3.5 text-indigo-600"></i> Akun Media Sosial Resmi (Isi link URL lengkap, kosongkan jika belum ada)
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Instagram (URL)</label>
-                            <input id="edit-school-ig" type="url" placeholder="https://instagram.com/..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        <div class="space-y-1.5">
+                            <label class="block text-[11px] font-semibold text-slate-600">Instagram</label>
+                            <input id="edit-school-ig-name" type="text" placeholder="Nama akun (cth: @mamuallimin_alabio)" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                            <input id="edit-school-ig" type="url" placeholder="https://instagram.com/..." class="w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
                         </div>
-                        <div>
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">TikTok (URL)</label>
-                            <input id="edit-school-tiktok" type="url" placeholder="https://tiktok.com/@..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        <div class="space-y-1.5">
+                            <label class="block text-[11px] font-semibold text-slate-600">TikTok</label>
+                            <input id="edit-school-tiktok-name" type="text" placeholder="Nama akun (cth: @mamualliminalabio)" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                            <input id="edit-school-tiktok" type="url" placeholder="https://tiktok.com/@..." class="w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
                         </div>
-                        <div>
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Facebook (URL)</label>
-                            <input id="edit-school-fb" type="url" placeholder="https://facebook.com/..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        <div class="space-y-1.5">
+                            <label class="block text-[11px] font-semibold text-slate-600">Facebook</label>
+                            <input id="edit-school-fb-name" type="text" placeholder="Nama akun (cth: MA Muallimin Alabio)" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                            <input id="edit-school-fb" type="url" placeholder="https://facebook.com/..." class="w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
                         </div>
-                        <div>
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">YouTube (URL)</label>
-                            <input id="edit-school-yt" type="url" placeholder="https://youtube.com/@..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        <div class="space-y-1.5">
+                            <label class="block text-[11px] font-semibold text-slate-600">YouTube</label>
+                            <input id="edit-school-yt-name" type="text" placeholder="Nama channel (cth: MA Muallimin Official)" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                            <input id="edit-school-yt" type="url" placeholder="https://youtube.com/@..." class="w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
                         </div>
                     </div>
                 </div>
@@ -960,9 +964,13 @@
             ],
             medsos: {
                 instagram: '',
+                instagramName: '',
                 tiktok: '',
+                tiktokName: '',
                 facebook: '',
-                youtube: ''
+                facebookName: '',
+                youtube: '',
+                youtubeName: ''
             }
         };
 
@@ -1259,24 +1267,24 @@
 
             const medsos = stateSchool.medsos || {};
             const socials = [
-                { name: 'Instagram', url: medsos.instagram, icon: 'instagram', cls: 'bg-pink-50 text-pink-700 border-pink-200 hover:bg-pink-100' },
-                { name: 'TikTok', url: medsos.tiktok, icon: 'music-2', cls: 'bg-slate-100 text-slate-800 border-slate-300 hover:bg-slate-200' },
-                { name: 'Facebook', url: medsos.facebook, icon: 'facebook', cls: 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100' },
-                { name: 'YouTube', url: medsos.youtube, icon: 'youtube', cls: 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100' }
+                { name: 'Instagram', account: medsos.instagramName, url: medsos.instagram, icon: 'instagram', cls: 'bg-pink-50 text-pink-700 border-pink-200 hover:bg-pink-100' },
+                { name: 'TikTok', account: medsos.tiktokName, url: medsos.tiktok, icon: 'music-2', cls: 'bg-slate-100 text-slate-800 border-slate-300 hover:bg-slate-200' },
+                { name: 'Facebook', account: medsos.facebookName, url: medsos.facebook, icon: 'facebook', cls: 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100' },
+                { name: 'YouTube', account: medsos.youtubeName, url: medsos.youtube, icon: 'youtube', cls: 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100' }
             ];
             const medsosHtml = socials.map(s => s.url ? `
                 <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3.5 rounded-xl border font-semibold text-sm transition ${s.cls}">
                     <i data-lucide="${s.icon}" class="w-5 h-5 shrink-0"></i>
                     <div class="min-w-0">
                         <div class="leading-tight">${s.name}</div>
-                        <div class="text-[11px] font-normal opacity-80 truncate">Kunjungi Akun →</div>
+                        <div class="text-[11px] font-normal opacity-80 truncate">${s.account || 'Kunjungi Akun →'}</div>
                     </div>
                 </a>` : `
                 <div class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-400 text-sm">
                     <i data-lucide="${s.icon}" class="w-5 h-5 shrink-0"></i>
                     <div class="min-w-0">
                         <div class="font-semibold leading-tight">${s.name}</div>
-                        <div class="text-[11px] truncate">Belum ditautkan</div>
+                        <div class="text-[11px] truncate">${s.account || 'Belum ditautkan'}</div>
                     </div>
                 </div>`).join('');
             document.getElementById('profil-medsos').innerHTML = medsosHtml;
@@ -1572,9 +1580,13 @@
             document.getElementById('edit-school-misi').value = (stateSchool.misi || []).join('\n');
             document.getElementById('edit-school-tujuan').value = (stateSchool.tujuan || []).join('\n');
             const medsos = stateSchool.medsos || {};
+            document.getElementById('edit-school-ig-name').value = medsos.instagramName || '';
             document.getElementById('edit-school-ig').value = medsos.instagram || '';
+            document.getElementById('edit-school-tiktok-name').value = medsos.tiktokName || '';
             document.getElementById('edit-school-tiktok').value = medsos.tiktok || '';
+            document.getElementById('edit-school-fb-name').value = medsos.facebookName || '';
             document.getElementById('edit-school-fb').value = medsos.facebook || '';
+            document.getElementById('edit-school-yt-name').value = medsos.youtubeName || '';
             document.getElementById('edit-school-yt').value = medsos.youtube || '';
             const preview = document.getElementById('edit-logo-preview');
             delete preview.dataset.fallbackApplied;
@@ -1635,9 +1647,13 @@
             stateSchool.misi = document.getElementById('edit-school-misi').value.split('\n').map(x => x.trim()).filter(Boolean);
             stateSchool.tujuan = document.getElementById('edit-school-tujuan').value.split('\n').map(x => x.trim()).filter(Boolean);
             stateSchool.medsos = {
+                instagramName: document.getElementById('edit-school-ig-name').value.trim(),
                 instagram: document.getElementById('edit-school-ig').value.trim(),
+                tiktokName: document.getElementById('edit-school-tiktok-name').value.trim(),
                 tiktok: document.getElementById('edit-school-tiktok').value.trim(),
+                facebookName: document.getElementById('edit-school-fb-name').value.trim(),
                 facebook: document.getElementById('edit-school-fb').value.trim(),
+                youtubeName: document.getElementById('edit-school-yt-name').value.trim(),
                 youtube: document.getElementById('edit-school-yt').value.trim()
             };
 
